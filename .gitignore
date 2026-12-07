@@ -1,0 +1,14 @@
+# Virtual environment (anyone can rebuild it from requirements.txt)
+.venv/
+
+# Python cache files (created automatically when code runs)
+__pycache__/
+*.pyc
+
+# Test cache
+.pytest_cache/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
