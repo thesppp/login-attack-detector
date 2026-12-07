@@ -1,6 +1,9 @@
 # Virtual environment (anyone can rebuild it from requirements.txt)
 .venv/
 
+# Log data (download it with: python -m src.download_data)
+data/*.log
+
 # Python cache files (created automatically when code runs)
 __pycache__/
 *.pyc
