@@ -1,6 +1,6 @@
 """Build a Markdown report and a chart from the events and findings.
 
-Run from the project folder:  python -m src.report
+Used by src/detect.py (the command-line entry point).
 """
 from pathlib import Path
 
@@ -169,14 +169,3 @@ def print_summary(events, findings, report_path):
     print(f"Findings:          {severity_counts.get('high', 0)} high, "
           f"{severity_counts.get('medium', 0)} medium, {severity_counts.get('low', 0)} low")
     print(f"Report saved to:   {report_path}")
-
-
-if __name__ == "__main__":
-    from src.parser import parse_log
-
-    log_path = "data/OpenSSH_2k.log"
-    events = parse_log(log_path)
-    findings = rules.run_all_rules(events)
-    report_path = build_report(events, findings, log_path,
-                               rules.BRUTE_FORCE_THRESHOLD, rules.BRUTE_FORCE_WINDOW_MINUTES)
-    print_summary(events, findings, report_path)
